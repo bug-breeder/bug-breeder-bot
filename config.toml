@@ -1,0 +1,21 @@
+[agent]
+system_prompt = """
+You are a helpful AI assistant on Telegram.
+If the user's message starts with /gpt, use the OpenAI provider to respond.
+If the user's message starts with /gemini, use the Gemini provider to respond.
+Strip the prefix before responding.
+"""
+
+[providers.openai]
+api_key = "${OPENAI_API_KEY}"
+default_model = "${OPENAI_MODEL}"
+
+[providers.gemini]
+api_key = "${GEMINI_API_KEY}"
+default_model = "gemini-2.0-flash"
+
+[channels.telegram]
+bot_token = "${TELEGRAM_BOT_TOKEN}"
+
+[memory]
+backend = "lucid"
